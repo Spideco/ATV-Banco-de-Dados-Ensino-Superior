@@ -7,10 +7,18 @@ SGBD alvo: **MySQL 8.0.16+** (usa `CHECK` e `DEFAULT (CURRENT_DATE)`). Testado n
 
 ## Documentação
 
+**Modelagem e regras**
+- `MODELO CONCEITUAL.png` e `MODELO LÓGICO.png`: modelos conceitual e lógico
+- `DICIONÁRIO DE DADOS.xlsx`: dicionário de dados
 - [Regras de negócio](docs/regras-de-negocio.md): validações aplicadas no banco e na aplicação
 - [Objetos programáveis](docs/objetos-programaveis.md): functions, views, procedures e triggers, com parâmetros e objetivo
-- `DICIONÁRIO DE DADOS.xlsx`: dicionário de dados
-- `MODELO CONCEITUAL.png` e `MODELO LÓGICO.png`: modelos conceitual e lógico
+
+**Infraestrutura e operações (documentação do DBA)**
+1. [Diagrama de arquitetura](docs/dba/01-arquitetura.md): servidores, cluster, instâncias e topologia de rede
+2. [Backup e restore](docs/dba/02-backup-restore.md): frequência, retenção e passo a passo de recuperação de desastres
+3. [Planejamento de capacidade](docs/dba/03-capacity-planning.md): disco, memória, CPU e concorrência
+4. [Segurança e acessos](docs/dba/04-seguranca-acessos.md): matriz de permissões por role, senhas e LGPD/GDPR
+5. [SLA](docs/dba/05-sla.md): criticidade, disponibilidade, tempos de resposta e janelas de manutenção
 
 ## Estrutura do repositório
 
@@ -21,7 +29,11 @@ SGBD alvo: **MySQL 8.0.16+** (usa `CHECK` e `DEFAULT (CURRENT_DATE)`). Testado n
 ├── DICIONÁRIO DE DADOS.xlsx
 ├── docs/
 │   ├── regras-de-negocio.md
-│   └── objetos-programaveis.md
+│   ├── objetos-programaveis.md
+│   └── dba/                     # infraestrutura e operações (5 documentos)
+├── ops/
+│   └── backup/
+│       └── Backup-EnsinoSuperior.ps1   # backup lógico + teste de restore + retenção
 └── sql/
     ├── install.sql              # cria tudo do zero: schema + objetos
     ├── objects.sql              # cria/recria só os objetos programáveis
@@ -34,6 +46,8 @@ SGBD alvo: **MySQL 8.0.16+** (usa `CHECK` e `DEFAULT (CURRENT_DATE)`). Testado n
     ├── views/                   # vw_*.sql
     ├── procedures/              # sp_*.sql
     ├── triggers/                # trg_<tabela>.sql
+    ├── security/
+    │   └── roles.sql            # perfis de acesso (roles) e permissões
     ├── migrations/              # alterações para bancos já criados (NNN_descricao.sql)
     └── tests/
         └── test_objetos.sql     # testes automatizados das regras e objetos
@@ -60,6 +74,18 @@ Rodar os testes (os dados de teste são apagados no final):
 
 ```bash
 mysql -u root -p --default-character-set=utf8mb4 -e "source sql/tests/test_objetos.sql"
+```
+
+Criar/atualizar os perfis de acesso (roles):
+
+```bash
+mysql -u root -p --default-character-set=utf8mb4 -e "source sql/security/roles.sql"
+```
+
+Fazer backup com teste de restore (PowerShell; a senha é pedida de forma oculta):
+
+```powershell
+.\ops\backup\Backup-EnsinoSuperior.ps1 -TestarRestore
 ```
 
 ## Convenções de versionamento
