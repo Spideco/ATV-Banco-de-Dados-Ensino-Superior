@@ -16,7 +16,7 @@ SGBD alvo: **MySQL 8.0.16+** (usa `CHECK` e `DEFAULT (CURRENT_DATE)`).
     ├── install.sql            # script mestre: executa todos os arquivos abaixo em ordem
     ├── schema/
     │   ├── 01_database.sql    # CREATE DATABASE
-    │   ├── 02_tables.sql      # CREATE TABLE (10 tabelas)
+    │   ├── 02_tables.sql      # CREATE TABLE (11 tabelas)
     │   ├── 03_constraints.sql # FOREIGN KEY e CHECK
     │   └── 04_indexes.sql     # CREATE INDEX
     ├── views/                 # uma view por arquivo (vw_*.sql)
