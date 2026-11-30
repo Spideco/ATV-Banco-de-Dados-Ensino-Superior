@@ -187,6 +187,10 @@ ALTER TABLE disciplina
   ADD CONSTRAINT ck_disciplina_carga
   CHECK (carga_horaria > 0);
 
+ALTER TABLE turma
+  ADD CONSTRAINT ck_turma_semestre
+  CHECK (semestre REGEXP '^[0-9]{4}/[12]$');
+
 ALTER TABLE aluno_turma
   ADD CONSTRAINT ck_alunoturma_nota
   CHECK (nota_final IS NULL OR nota_final BETWEEN 0 AND 10),
